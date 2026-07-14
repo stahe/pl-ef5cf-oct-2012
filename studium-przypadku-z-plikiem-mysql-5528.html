@@ -1,0 +1,1174 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do Entity Framework 5 Code First na przykładach">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-ef5cf-oct-2012/studium-przypadku-z-plikiem-mysql-5528.html">
+      
+      
+        <link rel="prev" href="studium-przypadku-z-wykorzystaniem-sql-server-express-2012.html">
+      
+      
+        <link rel="next" href="studium-przypadku-z-wykorzystaniem-oracle-database-express-edition-11g-release-2.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>4. Studium przypadku z plikiem MySQL 5.5.28 - Wprowadzenie do Entity Framework 5 Code First na przykładach</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do Entity Framework 5 Code First na przykładach";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-studium-przypadku-z-plikiem-mysql-5528" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do Entity Framework 5 Code First na przykładach" class="md-header__button md-logo" aria-label="Wprowadzenie do Entity Framework 5 Code First na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do Entity Framework 5 Code First na przykładach
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Studium przypadku z plikiem MySQL 5.5.28
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-ef5cf-oct-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do Entity Framework 5 Code First na przykładach" class="md-nav__button md-logo" aria-label="Wprowadzenie do Entity Framework 5 Code First na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do Entity Framework 5 Code First na przykładach
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-ef5cf-oct-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="---studium-przypadku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.  – studium przypadku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-sql-server-express-2012.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Studium przypadku z wykorzystaniem SQL Server Express 2012
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Studium przypadku z plikiem MySQL 5.5.28
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="studium-przypadku-z-plikiem-mysql-5528.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Studium przypadku z plikiem MySQL 5.5.28
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-instalacja-narzedzi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Instalacja narzędzi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-tworzenie-bazy-danych-na-podstawie-obiektow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Tworzenie bazy danych na podstawie obiektów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-architektura-wielowarstwowa-oparta-na-ef-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Architektura wielowarstwowa oparta na EF 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-oracle-database-express-edition-11g-release-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Studium przypadku z wykorzystaniem Oracle Database Express Edition 11g Release 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-pliku-postgresql-921.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Studium przypadku z wykorzystaniem pliku PostgreSQL 9.2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-firebird-21.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Studium przypadku z wykorzystaniem Firebird 2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="podsumowanie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Podsumowanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading39797804107930" name="refheading39797804107930" class="odt-bookmark-anchor"></span></p>
+<h1 id="4-studium-przypadku-z-plikiem-mysql-5528">4. <span style="color: #365f91">Studium przypadku z plikiem MySQL 5.5.28</span></h1>
+<p><span id="refheading39799804107930" name="refheading39799804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="41-instalacja-narzedzi">4.1. <span style="color: #4f81bd">Instalacja narzędzi</span></h2>
+<p><span style="color: #000000">Należy zainstalować następujące narzędzia:</span></p>
+<ul>
+<li>SGBD: [http://dev.mysql.com/downloads/];</li>
+<li>narzędzie administracyjne: EMS, SQL Manager dla MySQL, darmowe oprogramowanie [http://www.sqlmanager.net/fr/products/mysql/manager/download].</li>
+</ul>
+<p><span style="color: #000000">W poniższych przykładach użytkownik </span><strong><span style="color: #000000">root </span></strong><span style="color: #000000">ma hasło </span><strong><span style="color: #000000">root</span></strong><span style="color: #000000">.</span></p>
+<p><span style="color: #000000">Uruchommy MySQL5. W tym przypadku robimy to z poziomu okna usług systemu Windows [1]. W [2] uruchamiany jest SGBD.</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000063F000002B39BDA5A46.png" width="680" height="294" style="display:inline-block; margin:4px;width:17.999cm;height:7.777cm;" class="odt-zoomable" data-zoom-src="images/100000000000063F000002B39BDA5A46.png" /></td></tr></table>
+
+<p><span style="color: #000000">Teraz uruchamiamy narzędzie [SQL Manager Lite for MySQL], za pomocą którego będziemy zarządzać SGBD i [3].</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005F5000001BD94FC8285.png" width="680" height="198" style="display:inline-block; margin:4px;width:17.999cm;height:5.251cm;" class="odt-zoomable" data-zoom-src="images/10000000000005F5000001BD94FC8285.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">W [4] tworzymy nową bazę;</span></li>
+<li><span style="color: #000000">w [5] podajemy nazwę bazy;</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005A3000001FE9771C23F.png" width="680" height="240" style="display:inline-block; margin:4px;width:17.999cm;height:6.361cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A3000001FE9771C23F.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w pliku [5] logujemy się jako root / root;</span></li>
+<li><span style="color: #000000">w [6] zatwierdzamy polecenie SQL, które zostanie wykonane;</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005FA0000030F51CBDD8F.png" width="680" height="348" style="display:inline-block; margin:4px;width:17.999cm;height:9.211cm;" class="odt-zoomable" data-zoom-src="images/10000000000005FA0000030F51CBDD8F.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w [7] baza została utworzona. Teraz należy ją zapisać w [EMS Manager]. Informacje są poprawne. Wykonujemy [OK];</span></li>
+<li><span style="color: #000000">w [8] logujemy się do niej;</span></li>
+<li><span style="color: #000000">w [9], [EMS Manager] wyświetla bazę danych, która na razie jest pusta.</span></li>
+</ul>
+<p><span style="color: #000000">Teraz podłączymy do tej bazy projekt VS 2012.</span></p>
+<p><span id="refheading39801804107930" name="refheading39801804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="42-tworzenie-bazy-danych-na-podstawie-obiektow">4.2. <span style="color: #4f81bd">Tworzenie bazy danych na podstawie obiektów</span></h2>
+<p><span style="color: #000000">Tworzymy poniższy projekt konsoli VS 2012 [RdvMedecins-MySQL-01] [1]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000058500000159A144D204.png" width="680" height="166" style="display:inline-block; margin:4px;width:17.999cm;height:4.394cm;" class="odt-zoomable" data-zoom-src="images/100000000000058500000159A144D204.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w [2] dodajemy odniesienia do projektu za pomocą NuGet;</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059B00000174A1C8FAB7.png" width="680" height="176" style="display:inline-block; margin:4px;width:17.999cm;height:4.665cm;" class="odt-zoomable" data-zoom-src="images/100000000000059B00000174A1C8FAB7.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w pliku [3] dodajemy odniesienie EF 5;</span></li>
+<li><span style="color: #000000">w [4] znajduje się ona teraz wśród odniesień;</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000565000001989C0FB306.png" width="680" height="201" style="display:inline-block; margin:4px;width:17.999cm;height:5.316cm;" class="odt-zoomable" data-zoom-src="images/1000000000000565000001989C0FB306.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w [5], zaczynamy od nowa, aby tym razem dodać [MySQL.Data.Entities], który jest łącznikiem ADO.NET dla Entity Framework. Aby znaleźć pakiet, można skorzystać z pola wyszukiwania [6];</span></li>
+<li><span style="color: #000000">w przypadku [7] pojawiają się dwa odniesienia: [MySQL.Data.Entities] i [MySQL.Data], przy czym to drugie jest zależnością od pierwszego.</span></li>
+</ul>
+<p><span style="color: #000000">Teraz skompilujemy projekt [RdvMedecins-MySQL-01] na podstawie projektu [RdvMedecins-SqlServer-01].</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005C500000209F6C5AEB3.png" width="680" height="240" style="display:inline-block; margin:4px;width:17.999cm;height:6.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000005C500000209F6C5AEB3.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">do [1], kopiujemy wybrane elementy;</span></li>
+<li><span style="color: #000000">do projektu [2] wklejamy je do projektu [RdvMedecins-MySQL-01];</span></li>
+<li><span style="color: #000000">w pliku [3], ponieważ istnieje kilka programów o nazwie [Main], musimy określić projekt, z którego ma zostać uruchomiony projekt.</span></li>
+</ul>
+<p><span style="color: #000000">Na tym etapie generowanie projektu powinno zakończyć się powodzeniem. Teraz zmodyfikujemy plik konfiguracyjny [App.config], który konfiguruje ciąg połączenia z bazą danych oraz plik </span><em>DbProviderFactory</em><span style="color: #000000">. Będzie on wyglądał następująco:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;?</span><span style="color:#a31515">xml</span><span style="color:#0000ff"> </span><span style="color:#ff0000">version</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">1.0</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">encoding</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">utf-8</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">?&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span><span style="color:#a31515">configuration</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">configSections</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;!-- Więcej informacji na temat konfiguracji Entity Framework można znaleźć na stronie http://go.microsoft.com/fwlink/?LinkID=237468 --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">section</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">entityFramework</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">requirePermission</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">false</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">configSections</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">startup</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">supportedRuntime</span><span style="color:#0000ff"> </span><span style="color:#ff0000">version</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">v4.0</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">sku</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">.NETFramework,Version=v4.5</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">startup</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">entityFramework</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">defaultConnectionFactory</span><span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">entityFramework</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;!-- łańcuch połączenia--&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">connectionStrings</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">add</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">monContexte</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">         </span><span style="color:#ff0000">connectionString</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">Server=localhost;Database=rdvmedecins-ef;Uid=root;Pwd=root;</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">         </span><span style="color:#ff0000">providerName</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">connectionStrings</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;!-- dostawca fabryki --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">system.data</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">DbProviderFactories</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">add</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySQL Data Provider</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">invariant</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">description</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">.Net Framework Data Provider for MySQL</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">          </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.5.4.0, Culture=neutral, PublicKeyToken=C5687FC88969C44D</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        /&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">DbProviderFactories</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">system.data</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">configuration</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+<li><span style="color: #000000">wiersz 17: ciąg połączenia z bazą danych MySQL [rdvmedecins-ef], który utworzyliśmy;</span></li>
+<li><span style="color: #000000">wiersz 24: wersja musi odpowiadać wersji odniesienia [MySql.Data] w projekcie [1]:</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003D50000028DB1ACEBFD.png" width="491" height="327" style="display:inline-block; margin:4px;width:12.979cm;height:8.64cm;" class="odt-zoomable" data-zoom-src="images/10000000000003D50000028DB1ACEBFD.png" /></td></tr></table>
+
+<p><span style="color: #000000">W pliku [Entites.cs] znajduje się również kilka ustawień, w których określa się nazwy tabel oraz schemat, do którego należą. Może się to różnić w zależności od pliku SGBD. Tak jest w tym przypadku, gdzie nie będzie schematu. Plik [Entites.cs] zmienia się w następujący sposób:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">  [<span style="color:#2b91af">Table</span>(<span style="color:#a31515">&quot;MEDECINS&quot;</span>)]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">class</span><span style="color:#000000"> </span><span style="color:#2b91af">Medecin</span><span style="color:#000000"> : </span><span style="color:#2b91af">Personne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {...}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [<span style="color:#2b91af">Table</span>(<span style="color:#a31515">&quot;CLIENTS&quot;</span>)]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">class</span><span style="color:#000000"> </span><span style="color:#2b91af">Client</span><span style="color:#000000"> : </span><span style="color:#2b91af">Personne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {...}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [<span style="color:#2b91af">Table</span>(<span style="color:#a31515">&quot;CRENEAUX&quot;</span>)]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">class</span><span style="color:#000000"> </span><span style="color:#2b91af">Creneau</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {...}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [<span style="color:#2b91af">Table</span>(<span style="color:#a31515">&quot;RVS&quot;</span>)]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">class</span><span style="color:#000000"> </span><span style="color:#2b91af">Rv</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {...}</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Uruchommy program [CreateDB_01] [2]. Otrzymujemy następujący wyjątek:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>Exception non gérée : System.Data.MetadataException: Le schéma spécifié n&#39;est pas valide. Erreurs :
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>(11,6) : erreur 0040: Le type rowversion n&#39;est pas qualifié avec un espace de noms ou un alias. Seuls les types primitifs peuvent être utilisés sans qualification.
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>(23,6) : erreur 0040: Le type rowversion n&#39;est pas qualifié avec un espace de noms ou un alias. Seuls les types primitifs peuvent être utilisés sans qualification.
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>(33,6) : erreur 0040: Le type rowversion n&#39;est pas qualifié avec un espace de noms ou un alias. Seuls les types primitifs peuvent être utilisés sans qualification.
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>(43,6) : erreur 0040: Le type rowversion n&#39;est pas qualifié avec un espace de noms ou un alias. Seuls les types primitifs peuvent être utilisés sans qualification.
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>   à System.Data.Metadata.Edm.StoreItemCollection.Loader.ThrowOnNonWarningErrors
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>()
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>   ....
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>   à RdvMedecins_01.CreateDB_01.Main(String[] args) dans d:\data\istia-1213\c#\d
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>vp\Entity Framework\RdvMedecins\RdvMedecins-MySQL-01\CreateDB_01.cs:ligne 15
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">Ten sam błąd pojawia się cztery razy (wiersze 2–5). Typ </span><em><span style="color: #000000">rowversion </span></em><span style="color: #000000">przypomina pole z adnotacją [Timestamp] w encjach:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">Column</span><span style="color:#000000">(</span><span style="color:#a31515">&quot;TIMESTAMP&quot;</span><span style="color:#000000">)]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">Timestamp</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">byte</span><span style="color:#000000">[] Timestamp { </span><span style="color:#0000ff">get</span><span style="color:#000000">; </span><span style="color:#0000ff">set</span><span style="color:#000000">; }</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Postanawiamy zastąpić te trzy wiersze następującymi:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">ConcurrencyCheck</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">Column</span><span style="color:#000000">(</span><span style="color:#a31515">&quot;VERSIONING&quot;</span><span style="color:#000000">)]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#2b91af">DateTime</span><span style="color:#000000">? Versioning { </span><span style="color:#0000ff">get</span><span style="color:#000000">; </span><span style="color:#0000ff">set</span><span style="color:#000000">; }</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Zmieniamy typ kolumny z </span><strong><span style="color: #000000">byte[] </span></strong><span style="color: #000000">na </span><strong><span style="color: #000000">DateTime?</span></strong><span style="color: #000000">. Robimy to, ponieważ MySQL ma typ [TIMESTAMP], który reprezentuje datę i godzinę, a kolumna o tym typie jest automatycznie aktualizowana przez MySQL za każdym razem, gdy wiersz jest aktualizowany. Pozwoli nam to zarządzać dostępem współbieżnym.</span></p>
+<p><span style="color: #000000">Adnotacja [Timestamp] może mieć zastosowanie wyłącznie do kolumny typu byte[]. Zastępujemy ją adnotacją [ConcurrencyCheck]. Obie te adnotacje zarządzają współbieżnością dostępu. Wykonujemy to dla wszystkich czterech encji, a następnie ponownie uruchamiamy aplikację. Otrzymujemy wówczas następujący błąd:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span>
+<span class="normal"><a href="#__codelineno-1-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">Exception</span><span class="w"> </span><span class="n">non</span><span class="w"> </span><span class="n">gérée</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MySql</span><span class="p">.</span><span class="k">Data</span><span class="p">.</span><span class="n">MySqlClient</span><span class="p">.</span><span class="n">MySqlException</span><span class="p">:</span><span class="w"> </span><span class="n">You</span><span class="w"> </span><span class="n">have</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="k">SQL</span><span class="w"> </span><span class="n">syntax</span><span class="p">;</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">manual</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">corresponds</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">right</span><span class="w"> </span><span class="n">syntax</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">near</span><span class="w"> </span><span class="s1">&#39;NOT NULL,        `ProductVersion` mediumtext NOT NULL);</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="s1">ALTER TABLE `__MigrationH&#39;</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="mi">5</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">   </span><span class="err">à</span><span class="w"> </span><span class="n">MySql</span><span class="p">.</span><span class="k">Data</span><span class="p">.</span><span class="n">MySqlClient</span><span class="p">.</span><span class="n">MySqlStream</span><span class="p">.</span><span class="n">ReadPacket</span><span class="p">()</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">   </span><span class="err">à</span><span class="w"> </span><span class="n">MySql</span><span class="p">.</span><span class="k">Data</span><span class="p">.</span><span class="n">MySqlClient</span><span class="p">.</span><span class="n">NativeDriver</span><span class="p">.</span><span class="n">GetResult</span><span class="p">(</span><span class="n">Int32</span><span class="o">&amp;</span><span class="w"> </span><span class="n">affectedRow</span><span class="p">,</span><span class="w"> </span><span class="n">Int32</span><span class="o">&amp;</span><span class="w"> </span><span class="n">insertedId</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">   </span><span class="p">...</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">   </span><span class="err">à</span><span class="w"> </span><span class="n">RdvMedecins_01</span><span class="p">.</span><span class="n">CreateDB_01</span><span class="p">.</span><span class="n">Main</span><span class="p">(</span><span class="n">String</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">d</span><span class="p">:</span><span class="err">\</span><span class="k">data</span><span class="err">\</span><span class="n">istia</span><span class="o">-</span><span class="mi">1213</span><span class="err">\</span><span class="k">c</span><span class="o">#</span><span class="err">\</span><span class="n">d</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="n">vp</span><span class="err">\</span><span class="n">Entity</span><span class="w"> </span><span class="n">Framework</span><span class="err">\</span><span class="n">RdvMedecins</span><span class="err">\</span><span class="n">RdvMedecins</span><span class="o">-</span><span class="n">MySQL</span><span class="o">-</span><span class="mi">01</span><span class="err">\</span><span class="n">CreateDB_01</span><span class="p">.</span><span class="n">cs</span><span class="p">:</span><span class="n">ligne</span><span class="w"> </span><span class="mi">15</span>
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">Wiersz 1 wskazuje na błąd składniowy w adnotacji SQL wykonywanej przez MySQL. Ponieważ nie został on wygenerowany przez nas, lecz przez dostawcę ADO.NET z MySQL, nie możemy tego skorygować. Niemniej jednak można zauważyć, że poniżej utworzono tabele [1]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000062A000002907DD59AC2.png" width="680" height="283" style="display:inline-block; margin:4px;width:17.999cm;height:7.481cm;" class="odt-zoomable" data-zoom-src="images/100000000000062A000002907DD59AC2.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">W tabeli [2] widoczna jest struktura tabeli [clients] oraz [3].</span></li>
+</ul>
+<p><span style="color: #000000">W wygenerowanej bazie danych należy wprowadzić kilka zmian:</span></p>
+<ul>
+<li><span style="color: #000000">typ kolumny [VERSIONING] jest nieodpowiedni. Należy nadać jej typ MySQL [TIMESTAMP];</span></li>
+<li><span style="color: #000000">należy pamiętać, że tabela [rvs] ma ograniczenie unikalności. Nie została ona utworzona podczas tego generowania;</span></li>
+<li><span style="color: #000000">łącznik ADO.NET z serwera SQL wygenerował klucze obce z klauzulą ON DELETE CASCADE. Łącznik ADO.NET serwera MySQL tego nie zrobił.</span></li>
+</ul>
+<p><span style="color: #000000">Podobnie jak w przypadku serwera SQL, musimy zatem zmodyfikować wygenerowaną bazę danych. Nie pokazujemy, jak wprowadzić te zmiany. Podajemy jedynie skrypt służący do utworzenia bazy danych:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"># SQL Manager Lite dla MySQL 5.3.0.2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"># ---------------------------------------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Host     : localhost</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Port: 3306</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Baza danych: rdvmedecins-ef</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008000">/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008000">/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008000">/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008000">/*!40101 SET NAMES utf8 */</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#000000">FOREIGN_KEY_CHECKS=</span><span style="color:#000080">0</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">USE</span><span style="color:#008080"> </span><span style="color:#000000">`rdvmedecins-ef`;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Struktura tabeli `clients`: </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">CREATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TABLE</span><span style="color:#008080"> </span><span style="color:#000000">`clients`</span><span style="color:#008080"> </span><span style="color:#000000">(</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="color:#000000">AUTO_INCREMENT,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`NOM`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">30</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`PRENOM`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">30</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`TITRE`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">5</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`VERSIONING`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DEFAULT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">PRIMARY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">)ENGINE=InnoDB</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">AUTO_INCREMENT=</span><span style="color:#000080">96</span><span style="color:#008080"> </span><span style="color:#000000">AVG_ROW_LENGTH=</span><span style="color:#000080">4096</span><span style="color:#008080"> </span><span style="color:#000000">CHARACTER</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8&#x27;</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8_general_ci&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">COMMENT=</span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Struktura tabeli `medecins`: </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">CREATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TABLE</span><span style="color:#008080"> </span><span style="color:#000000">`medecins`</span><span style="color:#008080"> </span><span style="color:#000000">(</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="color:#000000">AUTO_INCREMENT,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`NOM`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">30</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`PRENOM`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">30</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`TITRE`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">VARCHAR</span><span style="color:#000000">(</span><span style="color:#000080">5</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#000000">utf8_general_ci</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`VERSIONING`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DEFAULT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">PRIMARY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">)ENGINE=InnoDB</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">AUTO_INCREMENT=</span><span style="color:#000080">56</span><span style="color:#008080"> </span><span style="color:#000000">AVG_ROW_LENGTH=</span><span style="color:#000080">4096</span><span style="color:#008080"> </span><span style="color:#000000">CHARACTER</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8&#x27;</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8_general_ci&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">COMMENT=</span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Struktura tabeli `creneaux`: </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">CREATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TABLE</span><span style="color:#008080"> </span><span style="color:#000000">`creneaux`</span><span style="color:#008080"> </span><span style="color:#000000">(</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="color:#000000">AUTO_INCREMENT,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`HDEBUT`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`MDEBUT`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`HFIN`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`MFIN`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`MEDECIN_ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`VERSIONING`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DEFAULT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">PRIMARY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">   </span><span style="font-weight:bold;color:#000000">INDEX</span><span style="color:#008080"> </span><span style="color:#000000">`MEDECIN_ID`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`MEDECIN_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">CONSTRAINT</span><span style="color:#008080"> </span><span style="color:#000000">`creneaux_ibfk_1`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">FOREIGN</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="color:#000000">(`MEDECIN_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">REFERENCES</span><span style="color:#008080"> </span><span style="color:#000000">`medecins`</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DELETE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CASCADE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NO</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ACTION</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">)ENGINE=InnoDB</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">AUTO_INCREMENT=</span><span style="color:#000080">472</span><span style="color:#008080"> </span><span style="color:#000000">AVG_ROW_LENGTH=</span><span style="color:#000080">455</span><span style="color:#008080"> </span><span style="color:#000000">CHARACTER</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8&#x27;</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8_general_ci&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">COMMENT=</span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Struktura tabeli `rvs`: </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">CREATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TABLE</span><span style="color:#008080"> </span><span style="color:#000000">`rvs`</span><span style="color:#008080"> </span><span style="color:#000000">(</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="color:#000000">AUTO_INCREMENT,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`JOUR`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`CRENEAU_ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`CLIENT_ID`</span><span style="color:#008080"> </span><span style="color:#000000">INTEGER(</span><span style="color:#000080">11</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">`VERSIONING`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NOT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NULL</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DEFAULT</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CURRENT_TIMESTAMP</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">PRIMARY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">UNIQUE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">INDEX</span><span style="color:#008080"> </span><span style="color:#000000">`CRENEAU_ID_JOUR`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`JOUR`,</span><span style="color:#008080"> </span><span style="color:#000000">`CRENEAU_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">   </span><span style="font-weight:bold;color:#000000">INDEX</span><span style="color:#008080"> </span><span style="color:#000000">`CRENEAU_ID`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`CRENEAU_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">   </span><span style="font-weight:bold;color:#000000">INDEX</span><span style="color:#008080"> </span><span style="color:#000000">`CLIENT_ID`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">USING</span><span style="color:#008080"> </span><span style="color:#000000">BTREE</span><span style="color:#008080"> </span><span style="color:#000000">(`CLIENT_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">COMMENT</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;&#x27;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">CONSTRAINT</span><span style="color:#008080"> </span><span style="color:#000000">`rvs_ibfk_2`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">FOREIGN</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="color:#000000">(`CLIENT_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">REFERENCES</span><span style="color:#008080"> </span><span style="color:#000000">`clients`</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DELETE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CASCADE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NO</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ACTION</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">CONSTRAINT</span><span style="color:#008080"> </span><span style="color:#000000">`rvs_ibfk_1`</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">FOREIGN</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">KEY</span><span style="color:#008080"> </span><span style="color:#000000">(`CRENEAU_ID`)</span><span style="color:#008080"> </span><span style="color:#000000">REFERENCES</span><span style="color:#008080"> </span><span style="color:#000000">`creneaux`</span><span style="color:#008080"> </span><span style="color:#000000">(`ID`)</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">DELETE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">CASCADE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ON</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">UPDATE</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">NO</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">ACTION</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">)ENGINE=InnoDB</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">AUTO_INCREMENT=</span><span style="color:#000080">28</span><span style="color:#008080"> </span><span style="color:#000000">AVG_ROW_LENGTH=</span><span style="color:#000080">16384</span><span style="color:#008080"> </span><span style="color:#000000">CHARACTER</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8&#x27;</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">COLLATE</span><span style="color:#008080"> </span><span style="color:#800000">&#x27;utf8_general_ci&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">COMMENT=</span><span style="color:#800000">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">;</span></span>
+</code></pre></div>
+
+<ul>
+<li><span style="color: #000000">wiersze 22, 38, 54, 74: klucze główne ID tabel są typu AUTO_INCREMENT, a więc wygenerowane przez MySQL;</span></li>
+<li><span style="color: #000000">wiersze 26, 42, 60, 78: kolumna VERSIONING jest typu TIMESTAMP i jest aktualizowana podczas operacji INSERT lub UPDATE;</span></li>
+<li><span style="color: #000000">wiersz 63: klucz obcy z tabeli [creneaux] do tabeli [medecins] z klauzulą ON DELETE CASCADE;</span></li>
+<li><span style="color: #000000">wiersz 80: ograniczenie unikalności tabeli [rvs];</span></li>
+<li><span style="color: #000000">wiersz 83: klucz obcy z tabeli [rvs] do tabeli [creneaux] z klauzulą ON DELETE CASCADE;</span></li>
+<li><span style="color: #000000">wiersz 84: klucz obcy z tabeli [rvs] do tabeli [clients] z klauzulą ON DELETE CASCADE;</span></li>
+</ul>
+<p><span style="color: #000000">Skrypt do generowania tabel bazy danych MySQL i [rvmedecins-ef] został umieszczony w folderze [RdvMedecins / databases / mysql]. Czytelnik może go załadować i uruchomić w celu utworzenia swoich tabel.</span></p>
+<p><span style="color: #000000">Po wykonaniu tej czynności można uruchomić poszczególne programy projektu. Dają one takie same wyniki jak w przypadku serwera SQL, z wyjątkiem programu [ModifyDetachedEntities], który ulega awarii. Aby zrozumieć, dlaczego tak się dzieje, można przyjrzeć się wynikowi programu [ModifyAtttachedEntities]:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span>
+<span class="normal"><a href="#__codelineno-2-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>client1--avant
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Client [,xx,xx,xx,]
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>client1--après
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Client [86,xx,xx,xx,]
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>client2
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Client [86,xx,xx,xx,11/10/2012 11:31:12]
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>client3
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Client [86,xx,xx,yy,11/10/2012 11:31:12]
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><span style="color: #000000">wiersze 1–2: klient przed zapisaniem kontekstu;</span></li>
+<li><span style="color: #000000">wiersze 3–4: klient po zapisaniu. Posiada klucz główny, ale nie ma wartości dla pola [Versioning], podczas gdy program SQL Server aktualizował pole [Timestamp] tej encji.</span></li>
+</ul>
+<p><span style="color: #000000">Przyjrzyjmy się teraz kodowi programu [ModifyDetachedEntities], który ulega awarii:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span><span style="color:#000000"> RdvMedecins_01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">class</span><span style="color:#000000"> </span><span style="color:#2b91af">ModifyDetachedEntities</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">static</span><span style="color:#000000"> </span><span style="color:#0000ff">void</span><span style="color:#000000"> Main(</span><span style="color:#0000ff">string</span><span style="color:#000000">[] args)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#2b91af">Client</span><span style="color:#000000"> client1;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// Opróżniamy obecną bazę danych</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Erase();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// dodajemy klienta</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#0000ff">using</span><span style="color:#000000"> (</span><span style="color:#0000ff">var</span><span style="color:#000000"> context = </span><span style="color:#0000ff">new</span><span style="color:#000000"> </span><span style="color:#2b91af">RdvMedecinsContext</span><span style="color:#000000">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// tworzenie klienta</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        client1 = </span><span style="color:#0000ff">new</span><span style="color:#000000"> </span><span style="color:#2b91af">Client</span><span style="color:#000000"> { Titre = </span><span style="color:#a31515">&quot;x&quot;</span><span style="color:#000000">, Nom = </span><span style="color:#a31515">&quot;x&quot;</span><span style="color:#000000">, Prenom = </span><span style="color:#a31515">&quot;x&quot;</span><span style="color:#000000"> };</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// dodanie klienta do kontekstu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        context.Clients.Add(client1);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// zapisywanie kontekstu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        context.SaveChanges();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// wyświetlanie podstawowe</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      Dump(</span><span style="color:#a31515">&quot;1-----------------------------&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// klient1 nie znajduje się w kontekście – modyfikacja</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      client1.Nom = </span><span style="color:#a31515">&quot;y&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// modyfikacja encji poza kontekstem</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#0000ff">using</span><span style="color:#000000"> (</span><span style="color:#0000ff">var</span><span style="color:#000000"> context = </span><span style="color:#0000ff">new</span><span style="color:#000000"> </span><span style="color:#2b91af">RdvMedecinsContext</span><span style="color:#000000">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// tutaj mamy nowy, pusty kontekst</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// umieszczamy klienta1 w kontekście w stanie zmodyfikowanym</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        context.Entry(client1).State = </span><span style="color:#2b91af">EntityState</span><span style="color:#000000">.Modified;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// zapisujemy kontekst</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        context.SaveChanges();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">static</span><span style="color:#000000"> </span><span style="color:#0000ff">void</span><span style="color:#000000"> Erase()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008000">...</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">static</span><span style="color:#000000"> </span><span style="color:#0000ff">void</span><span style="color:#000000"> Dump(</span><span style="color:#0000ff">string</span><span style="color:#000000"> str)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+<li><span style="color: #000000">wiersz 20: zapisywany jest klient. Posiada on wówczas swój klucz główny, ale nie ma jeszcze wersji;</span></li>
+<li><span style="color: #000000">wiersz 33: wprowadzana jest zmiana dotycząca klienta1. Nie udaje się ona, ponieważ nie ma on wersji znajdującej się w bazie danych.</span></li>
+</ul>
+<p><span style="color: #000000">Problem rozwiązujemy, wstawiając poniższy kod między wierszami 25 i 26:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">      // pobieramy „client1”, aby uzyskać jego wersję</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#0000ff">using</span><span style="color:#000000"> (</span><span style="color:#0000ff">var</span><span style="color:#000000"> context = </span><span style="color:#0000ff">new</span><span style="color:#000000"> </span><span style="color:#2b91af">RdvMedecinsContext</span><span style="color:#000000">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// „client2” znajdzie się w kontekście</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#2b91af">Client</span><span style="color:#000000"> client2 = context.Clients.Find(client1.Id);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// ustawiamy wersję klienta1 na wersję klienta2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        client1.Versioning = client2.Versioning;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Teraz entyteta [client1] ma tę samą wersję co w bazie danych i może zatem zostać wykorzystana do aktualizacji wiersza w bazie danych.</span></p>
+<p><span id="refheading39803804107930" name="refheading39803804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="43-architektura-wielowarstwowa-oparta-na-ef-5">4.3. <span style="color: #4f81bd">Architektura wielowarstwowa oparta na EF 5</span></h2>
+<p><span style="color: #000000">Wracamy do naszego studium przypadku opisanego w akapicie</span><a href="---studium-przypadku.html#etude-de-cas"><u><span style="color: #0563c1"> 2</span></u></a><span style="color: #000000">.</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005F50000012077918B5B.png" width="680" height="128" style="display:inline-block; margin:4px;width:17.999cm;height:3.397cm;" class="odt-zoomable" data-zoom-src="images/10000000000005F50000012077918B5B.png" /></td></tr></table>
+
+<p><span style="color: #000000">Zaczniemy od zbudowania warstwy dostępu do danych [DAO]. W tym celu tworzymy projekt konsoli VS 2012 [RdvMedecins-MySQL-02] [1]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005B90000014B6315343F.png" width="680" height="154" style="display:inline-block; margin:4px;width:17.999cm;height:4.066cm;" class="odt-zoomable" data-zoom-src="images/10000000000005B90000014B6315343F.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w [2] dodano odniesienia [Common.Logging, EntityFramework, MySql.Data, MySql.Data.Entity, Spring.Core] wraz z NuGet;</span></li>
+<li><span style="color: #000000">w pliku [3] folder [Models] jest kopiowany z projektu [RdvMedecins-MySQL-01];</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005670000014406B4BB75.png" width="680" height="159" style="display:inline-block; margin:4px;width:17.999cm;height:4.216cm;" class="odt-zoomable" data-zoom-src="images/10000000000005670000014406B4BB75.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w [4] foldery [Dao, Exception, Tests] oraz plik [App.config] zostały skopiowane z projektu [RdvMedecins-SqlServer-02];</span></li>
+<li><span style="color: #000000">w [5] plik [Program.cs] został usunięty;</span></li>
+<li><span style="color: #000000">w projekcie [6] skonfigurowano uruchamianie programu testowego warstwy [DAO].</span></li>
+</ul>
+<p><span style="color: #000000">W pliku [App.config] informacje z bazy SQL Server zastępuje się informacjami z bazy MySQL. Znajdują się one w pliku [App.config] projektu [RdvMedecins-MySQL-01]:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;!-- łańcuch połączenia--&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">connectionStrings</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">add</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">monContexte</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">         </span><span style="color:#ff0000">connectionString</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">Server=localhost;Database=rdvmedecins-ef;Uid=root;Pwd=root;</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">         </span><span style="color:#ff0000">providerName</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">connectionStrings</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;!-- dostawca fabryki --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">system.data</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">DbProviderFactories</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">add</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySQL Data Provider</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">invariant</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">description</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">.Net Framework Data Provider for MySQL</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">          </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.5.4.0, Culture=neutral, PublicKeyToken=C5687FC88969C44D</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        /&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">DbProviderFactories</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;/</span><span style="color:#a31515">system.data</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Zmieniają się również obiekty zarządzane przez Spring. Obecnie mamy:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;!-- konfiguracja Spring --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">spring</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">context</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">resource</span><span style="color:#0000ff"> </span><span style="color:#ff0000">uri</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">config://spring/objects</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">context</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">objects</span><span style="color:#0000ff"> </span><span style="color:#ff0000">xmlns</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">http://www.springframework.net</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">object</span><span style="color:#0000ff"> </span><span style="color:#ff0000">id</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">rdvmedecinsDao</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">RdvMedecins.Dao.Dao,RdvMedecins-SqlServer-02</span><span style="color:#000000">&quot;</span><span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">objects</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">spring</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Wiersz 7 odwołuje się do zestawu projektu [RdvMedecins-SqlServer-02]. Zestaw ten nosi teraz nazwę [RdvMedecins-MySQL-02].</span></p>
+<p><span style="color: #000000">Po wykonaniu tej czynności jesteśmy gotowi do przeprowadzenia testu warstwy [DAO]. Wcześniej należy jednak zadbać o wypełnienie bazy danych (program [Fill] z projektu [RdvMedecins-MySQL-01]). Test programu zakończył się powodzeniem.</span></p>
+<p><span style="color: #000000">Tworzymy plik DLL projektu w taki sam sposób, jak w przypadku projektu [RdvMedecins-SqlServer-02], a następnie gromadzimywszystkie pliki DLL z projektu w folderze [lib] utworzonym w [RdvMedecins-MySQL-02]. Będą to pliki referencyjne dla projektu internetowego [RdvMedecins-MySQL-03], który zostanie zrealizowany w następnej kolejności.</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000102000000E037C4810C.png" width="181" height="157" style="display:inline-block; margin:4px;width:4.78cm;height:4.15cm;" class="odt-zoomable" data-zoom-src="images/1000000000000102000000E037C4810C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span style="color: #000000">Jesteśmy teraz gotowi do stworzenia warstwy [ASP.NET] naszej aplikacji:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005EA000001198FA111DE.png" width="680" height="126" style="display:inline-block; margin:4px;width:17.999cm;height:3.341cm;" class="odt-zoomable" data-zoom-src="images/10000000000005EA000001198FA111DE.png" /></td></tr></table>
+
+<p><span style="color: #000000">Wychodzimy od projektu [RdvMedecins-SqlServer-03]. Duplikujemy folder tego projektu w [RdvMedecins-MySQL-03] i [1]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005B400000205E86B00AC.png" width="680" height="241" style="display:inline-block; margin:4px;width:17.999cm;height:6.373cm;" class="odt-zoomable" data-zoom-src="images/10000000000005B400000205E86B00AC.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w pliku [2], przy użyciu programu VS 2012 Express for the Web, otwieramy rozwiązanie z folderu [RdvMedecins-MySQL-03];</span></li>
+<li><span style="color: #000000">w pliku [3] zmieniamy zarówno nazwę rozwiązania, jak i nazwę projektu;</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000056E0000018E9D1495BD.png" width="680" height="195" style="display:inline-block; margin:4px;width:17.999cm;height:5.152cm;" class="odt-zoomable" data-zoom-src="images/100000000000056E0000018E9D1495BD.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">w pliku [4] aktualne odniesienia projektu;</span></li>
+<li><span style="color: #000000">w pliku [5] usuwamy je;</span></li>
+<li><span style="color: #000000">na [6], aby zastąpić je odwołaniami do pliku DLL, który właśnie zapisaliśmy w folderze [lib] projektu [RdvMedecins-MySQL-02].</span></li>
+</ul>
+<p><span style="color: #000000">Pozostaje nam tylko zmodyfikować plik [Web.config]. Zastępujemy jego aktualną zawartość zawartością pliku [App.config] z projektu [RdvMedecins-MySQL-02]. Po wykonaniu tej czynności uruchamiamy projekt internetowy. Działa.</span></p>
+<p><span id="refheading39805804107930" name="refheading39805804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="44-conclusion">4.4. <span style="color: #4f81bd">Conclusion</span></h2>
+<p><span style="color: #000000">Podsumujmy, co zrobiono, aby przejść z serwera SGBD SQL na serwer SGBD MySQL:</span></p>
+<ul>
+<li><span style="color: #000000">zmieniono pole służące do zarządzania konkurencją dostępu do encji. Jego wersja na serwerze SQL brzmiała:</span></li>
+</ul>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    [<span style="color:#2b91af">Column</span>(<span style="color:#a31515">&quot;TIMESTAMP&quot;</span>)]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">Timestamp</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#0000ff">byte</span><span style="color:#000000">[] Timestamp { </span><span style="color:#0000ff">get</span><span style="color:#000000">; </span><span style="color:#0000ff">set</span><span style="color:#000000">; }</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Została zmieniona na:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    [<span style="color:#2b91af">ConcurrencyCheck</span>]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    [</span><span style="color:#2b91af">Column</span><span style="color:#000000">(</span><span style="color:#a31515">&quot;VERSIONING&quot;</span><span style="color:#000000">)]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">public</span><span style="color:#000000"> </span><span style="color:#2b91af">DateTime</span><span style="color:#000000">? Versioning { </span><span style="color:#0000ff">get</span><span style="color:#000000">; </span><span style="color:#0000ff">set</span><span style="color:#000000">; }</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">wraz z MySQL;</span></p>
+<ul>
+<li><span style="color: #000000">zmieniono adnotacje [Table], które łączą encję z tabelą;</span></li>
+<li><span style="color: #000000">ciąg połączenia z bazą danych oraz [DbProviderFactory] zostały zmodyfikowane w plikach konfiguracyjnych [App.config] i [Web.config];</span></li>
+<li><span style="color: #000000">po zapisaniu w bazie danych encja SQL Server posiadała zarówno klucz główny, jak i </span><em>Timestamp</em><span style="color: #000000">. W przypadku MySQL posiadała jedynie klucz główny. Wymagało to modyfikacji kodu.</span></li>
+</ul>
+<p><span style="color: #000000">Ostatecznie zmiany były dość niewielkie, ale mimo to konieczne było przejrzenie kodu. Powtarzamy tę samą procedurę dla trzech innych obiektów SGBD:</span></p>
+<ul>
+<li><strong>SGBD Oracle Database Express Edition 11g Release 2;</strong></li>
+<li><strong>SGBD PostgreSQL 9.2.1</strong>;</li>
+<li><strong>SGBD Firebird 2.1</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Udostępnianie na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

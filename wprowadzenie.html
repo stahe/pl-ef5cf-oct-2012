@@ -1,0 +1,862 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do Entity Framework 5 Code First na przykładach">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-ef5cf-oct-2012/wprowadzenie.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="---studium-przypadku.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>1. Wprowadzenie - Wprowadzenie do Entity Framework 5 Code First na przykładach</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do Entity Framework 5 Code First na przykładach";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-wprowadzenie" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do Entity Framework 5 Code First na przykładach" class="md-header__button md-logo" aria-label="Wprowadzenie do Entity Framework 5 Code First na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do Entity Framework 5 Code First na przykładach
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Wprowadzenie
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-ef5cf-oct-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do Entity Framework 5 Code First na przykładach" class="md-nav__button md-logo" aria-label="Wprowadzenie do Entity Framework 5 Code First na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do Entity Framework 5 Code First na przykładach
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-ef5cf-oct-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="wprowadzenie.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-objectif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Objectif
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-wykorzystane-narzedzia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Wykorzystane narzędzia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-kody-zrodowe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Kody źródłowe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-grupa-docelowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Grupa docelowa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-powiazane-artykuy-na-temat-developpezcom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6. Powiązane artykuły na temat developpez.com
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="---studium-przypadku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.  – studium przypadku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-sql-server-express-2012.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Studium przypadku z wykorzystaniem SQL Server Express 2012
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-plikiem-mysql-5528.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Studium przypadku z plikiem MySQL 5.5.28
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-oracle-database-express-edition-11g-release-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Studium przypadku z wykorzystaniem Oracle Database Express Edition 11g Release 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-pliku-postgresql-921.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Studium przypadku z wykorzystaniem pliku PostgreSQL 9.2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku-z-wykorzystaniem-firebird-21.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Studium przypadku z wykorzystaniem Firebird 2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="podsumowanie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Podsumowanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading39705804107930" name="refheading39705804107930" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-wprowadzenie">1. <span style="color: #365f91">Wprowadzenie</span></h1>
+<p><span id="refheading39707804107930" name="refheading39707804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="11-objectif">1.1. <span style="color: #4f81bd">Objectif</span></h2>
+<p>Kod PDF z dokumentu jest dostępny |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBBWh5m9CN-QIth82fvj_ROARTIX_u9TuBdWzEap7ySRK4?e=qkOgg1">TUTAJ</a>|.</p>
+<p>Przykłady z dokumentu są dostępne |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQA344nuzMpNRIgz2_KIs-hJAahtX594ypVZCAsY8Fxt4R8?e=DNcGOH">TUTAJ</a>|.</p>
+<p>Entity Framework to ORM (Object Relational Mapper) pierwotnie stworzony przez firmę Microsoft, a obecnie dostępny jako oprogramowanie open source [juillet 2012, http://entityframework.codeplex.com/]. W ramach kursu ASP.NET wykorzystuję następującą architekturę dla pewnej aplikacji internetowej:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007D200000183315F4E40.png" width="680" height="131" style="display:inline-block; margin:4px;width:17.999cm;height:3.478cm;" class="odt-zoomable" data-zoom-src="images/10000000000007D200000183315F4E40.png" /></td></tr></table>
+
+<p>Framework <strong>NHibernate</strong> [http://sourceforge.net/projects/nhibernate/] to ORM, który pojawił się przed Entity Framework. Jest to dojrzały produkt umożliwiający łączenie się z różnymi bazami danych. ORM izoluje warstwę [DAO] (obiekty dostępu do danych) od łącznika ADO.NET. To właśnie ORM wysyła polecenia SQL do łącznika. Warstwa [DAO] korzysta z kolei z interfejsu udostępnianego przez ORM. Ta z kolei zależy od ORM. Zatem zmiana ORM wiąże się ze zmianą warstwy [DAO].</p>
+<p>Architektura ta dobrze radzi sobie ze zmianami w module SGBD.</p>
+<p>Gdy warstwa [DAO] jest połączona bezpośrednio z łącznikiem ADO.NET, zmiana SGBD ma wpływ na warstwę [DAO]:</p>
+<ul>
+<li>nie wszystkie warstwy SGBD mają te same typy danych;</li>
+<li>elementy SGBD nie mają takich samych strategii generowania kluczy głównych;</li>
+<li>SGBD zawiera elementy należące do SQL;</li>
+<li>warstwa [DAO] mogła korzystać z bibliotek powiązanych z konkretnym SGBD;</li>
+<li>...</li>
+</ul>
+<p>Gdy to ORM jest połączony z łącznikiem ADO.NET, zmiana SGBD oznacza zmianę konfiguracji ORM w celu dostosowania go do nowego SGBD. Warstwa [DAO] pozostaje bez zmian.</p>
+<p>Framework <strong>Spring.NET</strong> [http://www.springframework.net/index.html] zapewnia integrację warstw aplikacji. Powyżej: </p>
+<ul>
+<li>aplikacja ASP.NET zwraca się do Springa o odwołanie do warstwy [DAO];</li>
+<li>Spring wykorzystuje plik konfiguracyjny, aby utworzyć tę warstwę i zwrócić do niej odwołanie.</li>
+</ul>
+<p>Architektura ta dobrze radzi sobie ze zmianami warstw, o ile zachowują one ten sam interfejs. Zmiana powyższej warstwy [DAO] polega na modyfikacji pliku konfiguracyjnego Springa, tak aby nowa warstwa została zainicjowana zamiast starej. Ponieważ warstwy te implementują ten sam interfejs, a warstwa ASP.NET korzysta z tego interfejsu, warstwa ASP.NET pozostaje niezmieniona.</p>
+<p>Mamy więc do czynienia z elastyczną i skalowalną architekturą. Aby to zademonstrować, zastąpimy warstwę ORM i NHibernate przez Entity Framework 5:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007D7000001825B1CF7DD.png" width="680" height="131" style="display:inline-block; margin:4px;width:17.999cm;height:3.461cm;" class="odt-zoomable" data-zoom-src="images/10000000000007D7000001825B1CF7DD.png" /></td></tr></table>
+
+<p>Postępować będziemy w kilku etapach:</p>
+<ul>
+<li>zapoznamy się z Entity Framework 5 na przykładzie kilku plików SGBD;</li>
+<li>zbudujemy warstwę [DAO2];</li>
+<li>połączymy istniejącą aplikację ASP.NET z tą nową warstwą [DAO].</li>
+</ul>
+<p><span id="refheading39709804107930" name="refheading39709804107930" class="odt-bookmark-anchor"></span>
+<span id="outils" name="outils" class="odt-bookmark-anchor"></span></p>
+<h2 id="12-wykorzystane-narzedzia">1.2. <span style="color: #4f81bd">Wykorzystane narzędzia</span></h2>
+<p>Testy przeprowadzono na laptopie HP EliteBook z systemem Windows 7 Pro, procesorem Intel Core i7 i 8 GB pamięci RAM. Jako język programowania wykorzystamy C#.</p>
+<p>W niniejszym dokumencie wykorzystano następujące narzędzia, z których wszystkie są dostępne bezpłatnie:</p>
+<p><strong>Środki programistyczne</strong>:</p>
+<ul>
+<li>Visual Studio Express dla komputerów stacjonarnych 2012 [http://www.microsoft.com/visualstudio/fra/downloads];</li>
+<li>Visual Studio Express dla sieci Web 2012 [http://www.microsoft.com/visualstudio/fra/downloads].</li>
+</ul>
+<p><strong>SGBD SQL Server Express 2012</strong>:</p>
+<ul>
+<li>SGBD: [http://www.microsoft.com/fr-fr/download/details.aspx?id=29062];</li>
+<li>narzędzie administracyjne: EMS, SQL Manager dla SQL Server Freeware, [http://www.sqlmanager.net/fr/products/mssql/manager/download].</li>
+</ul>
+<p><strong>SGBD Oracle Database Express Edition 11g wersja 2</strong>:</p>
+<ul>
+<li>SGBD: [http://www.oracle.com/technetwork/products/express-edition/downloads/index.html];</li>
+<li>narzędzie administracyjne: EMS SQL Manager for Oracle Freeware [http://www.sqlmanager.net/fr/products/oracle/manager/download];</li>
+<li>klient Oracle dla .NET: ODAC 11.2 Release 5 (11.2.0.3.20) z narzędziami Oracle Developer Tools dla Visual Studio: [http://www.oracle.com/technetwork/developer-tools/visual-studio/downloads/index.html].</li>
+</ul>
+<p><strong>SGBD MySQL 5.5.28</strong>:</p>
+<ul>
+<li>SGBD: [http://dev.mysql.com/downloads/];</li>
+<li>narzędzie administracyjne: EMS, SQL Manager dla MySQL, Freeware [http://www.sqlmanager.net/fr/products/mysql/manager/download].</li>
+</ul>
+<p><strong>SGBD PostgreSQL 9.2.1</strong>:</p>
+<ul>
+<li>SGBD: [http://www.enterprisedb.com/products-services-training/pgdownload#windows];</li>
+<li>narzędzie administracyjne: EMS SQL Manager dla PostgreSQL Freeware [http://www.sqlmanager.net/fr/products/postgresql/manager/download].</li>
+</ul>
+<p><strong>SGBD Firebird 2.1</strong>:</p>
+<ul>
+<li>SGBD: [http://www.firebirdsql.org/en/firebird-2-1-5/];</li>
+<li>narzędzie administracyjne: EMS SQL Manager for InterBase/Firebird Freeware [http://www.sqlmanager.net/fr/products/ibfb/manager/download].</li>
+</ul>
+<p><strong>LINQPad 4</strong>: narzędzie do nauki języka LINQ (Language INtegrated Query) [http://www.linqpad.net/, http://www.linqpad.net/GetFile.aspx?LINQPad4.zip].</p>
+<p><span id="refheading39711804107930" name="refheading39711804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="13-kody-zrodowe">1.3. <span style="color: #4f81bd">Kody źródłowe</span></h2>
+<p>Kody źródłowe poniższych przykładów są dostępne pod adresem URL [<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQA344nuzMpNRIgz2_KIs-hJAahtX594ypVZCAsY8Fxt4R8?e=DNcGOH">TUTAJ</a>].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006740000038FC08B9EA9.png" width="578" height="319" style="display:inline-block; margin:4px;width:15.3cm;height:8.44cm;" class="odt-zoomable" data-zoom-src="images/10000000000006740000038FC08B9EA9.png" /></td></tr></table>
+
+<p>Są to projekty Visual Studio 2012 o nazwach [1], zebrane w jednym rozwiązaniu o nazwie [2]. W folderze [databases] znajduje się osobny folder dla każdego używanego projektu SGBD. Znajdują się w nim skrypty SQL służące do generowania przykładowej bazy danych dla tych projektów SGBD.</p>
+<p><span id="refheading39713804107930" name="refheading39713804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="14-metoda">1.4. <span style="color: #4f81bd">Metoda</span></h2>
+<p>Aby zapoznać się z <strong>Entity Framework 5 Code First</strong>, zacząłem od następującej książki: <strong>„Professional ASP.NET MVC</strong> 3” autorstwa Jona Gallowaya, Phila Haacka, Brada Wilsona i Scotta Allena, wydanej przez wydawnictwo Wrox. W przykładowej aplikacji z tej książki autorzy używają <strong>Entity Framework</strong> (<strong>EF</strong>) jako ORM. Ponieważ nie znałem tego rozwiązania, przeszukałem internet, aby dowiedzieć się więcej. W ten sposób odkryłem, że najnowszą wersją jest EF 5 oraz że występują niekompatybilności z EF 4, ponieważ kod z książki przetestowany z EF 5 generował błędy kompilacji.</p>
+<p>Następnie odkryłem, że istnieje kilka sposobów korzystania z EF:</p>
+<ul>
+<li><strong>Model First</strong>: istnieje wiele artykułów na temat tego podejścia do EF, na przykład [http://msdn.microsoft.com/en-us/data/ff830362.aspx]. Artykuł ten rozpoczyna się następująco:</li>
+</ul>
+<p><strong>Podsumowanie</strong>: W niniejszym artykule przyjrzymy się nowemu Entity Framework 4, który jest dostarczany wraz z .NET Framework 4 i Visual Studio 2010. Omówię, jak można podejść do jego wykorzystania z perspektywy „model first”, wychodząc z założenia, że projekt bazy danych można kierować na podstawie modelu oraz budować zarówno bazę danych, jak i warstwę dostępu do danych w sposób deklaratywny na podstawie tego modelu. Model zawiera opis danych przedstawionych jako encje i relacje, zapewniając potężne podejście do pracy z ADO.NET oraz umożliwiając rozdzielenie zagadnień poprzez abstrakcję między definicją modelu a jego implementacją.</p>
+<p>ORM stanowi pomost między tabelami baz danych a klasami.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007DB000001801B234BCE.png" width="680" height="130" style="display:inline-block; margin:4px;width:17.999cm;height:3.436cm;" class="odt-zoomable" data-zoom-src="images/10000000000007DB000001801B234BCE.png" /></td></tr></table>
+
+<p>Powyżej,</p>
+<ul>
+<li>po lewej stronie warstwy EF5 znajdują się obiekty, zwane encjami;</li>
+<li>po prawej stronie warstwy EF5 znajdują się tabele bazy danych.</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007E6000001174D032921.png" width="680" height="94" style="display:inline-block; margin:4px;width:17.999cm;height:2.484cm;" class="odt-zoomable" data-zoom-src="images/10000000000007E6000001174D032921.png" /></td></tr></table>
+
+<p>Warstwa [DAO] obsługuje obiekty obrazów z tabel bazy danych. Obiekty te są zgrupowane w kontekście trwałości i nazywane są encjami (Entity). Zmiany wprowadzone w encjach są odzwierciedlane, dzięki warstwie ORM, w tabelach bazy danych (wstawianie, modyfikacja, usuwanie). Ponadto warstwa [DAO] dysponuje językiem zapytań LINQ to Entity (Language INtegrated Query), który pozwala na wysyłanie zapytań dotyczących encji, a nie tabel. Metoda <strong>„Model First”</strong> polega na tworzeniu encji za pomocą narzędzia graficznego. Definiuje się każdą encję oraz relacje łączące ją z innymi. Po wykonaniu tej czynności narzędzie pozwala wygenerować:</p>
+<ul>
+<li>różne klasy odzwierciedlające encje utworzone graficznie;</li>
+<li>plik DDL (język definiowania danych), umożliwiający wygenerowanie bazy danych.</li>
+</ul>
+<p>Wszystkie przykłady dotyczące tej metody, które znalazłem, wykorzystywały program Visual Studio 2010 Professional oraz model o nazwie <strong>ADO.NET Entity Data Model</strong>. Udało mi się przetestować ten model w programie Visual Studio 2010 Professional, ale kiedy przeszedłem na Visual Studio Express 2012, który był moim celem, stwierdziłem, że model ten nie jest już dostępny. Zrezygnowałem więc z tego podejścia.</p>
+<ul>
+<li><strong>Database First</strong>: punktem wyjścia tej metody jest istniejąca baza danych. Na tej podstawie narzędzie automatycznie generuje encje odzwierciedlające tabele bazy. Również w tym przypadku znalezione przykłady, na przykład [http://msdn.microsoft.com/en-us/data/gg685489.aspx], wykorzystują Visual Studio 2010 Professional oraz model ADO.NET Entity Data Model. Zrezygnowałem więc również z tego podejścia, które było jednak moim ulubionym. Aby dowiedzieć się, jakie encje wykorzystać jako odwzorowanie istniejącej bazy danych, wystarczyło zacząć od narzędzia, które je generuje.</li>
+<li><strong>Code First</strong>: samodzielnie piszemy klasy, które będą tworzyć encje. Wymaga to jednak minimalnej wiedzy na temat działania EF. Wybrałem tę metodę, ponieważ można ją było zastosować w Visual Studio Express 2012.</li>
+</ul>
+<p>Mając to za sobą, pracowałem w następujący sposób:</p>
+<ul>
+<li>pisałem kod dla SQL Server Express 2012, ponieważ właśnie dla tej wersji SGBD można znaleźć najwięcej przykładów;</li>
+<li>po wydebugowaniu tego kodu przenosiłem go na pozostałe wersje SGBD (Firebird, Oracle, MySQL, PostgreSQL).</li>
+</ul>
+<p>W tym przypadku postąpimy inaczej. Najpierw opiszę wszystkie kody dla serwera SQL, a następnie opiszę ich przeniesienie na pozostałe serwery SGBD. Podczas tego przenoszenia wprowadzono następujące dostosowania:</p>
+<ul>
+<li>bazy danych mają specyficzne cechy wynikające z rozwiązań własnościowych. W szczególności wykorzystałem wyzwalacze (triggery) do automatycznego generowania zawartości niektórych kolumn. Każdy serwer SGBD ma swój własny sposób obsługi tej funkcji;</li>
+<li>entities obrazów w tabelach mogą ulec zmianie, ale jest to zamierzone. Mógłbym wybrać entities pasujące do wszystkich baz danych;</li>
+<li>sterownik ADO.NET dla SGBD ulega zmianie;</li>
+<li>Zmienia się łańcuch połączenia z SGBD.</li>
+</ul>
+<p>Postępowanie jest następujące:</p>
+<ul>
+<li>powiązanie obiektów z bazą danych. Wypełnienie bazy;</li>
+<li>zrzut bazy danych za pomocą zapytań LINQ;</li>
+<li>LINQPad, narzędzie szkoleniowe do LINQ;</li>
+<li>dodawanie, usuwanie i modyfikowanie obiektów;</li>
+<li>zarządzanie konkurencją dostępu;</li>
+<li>kontekst trwałości zapisany w transakcji;</li>
+<li>modyfikacja encji poza kontekstem trwałości;</li>
+<li>ładowanie typu „eager” i „lazy”;</li>
+<li>budowa warstwy [DAO];</li>
+<li>budowa warstwy internetowej ASP.NET.</li>
+</ul>
+<p><span id="refheading39715804107930" name="refheading39715804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="15-grupa-docelowa">1.5. <span style="color: #4f81bd">Grupa docelowa</span></h2>
+<p>Dokument ten jest skierowany do <strong>początkujących</strong>.</p>
+<p>Niniejszy dokument nie stanowi kursu na temat <strong>Entity Framework 5 Code First</strong>. W tym celu warto zapoznać się na przykład z <strong>książką „Programming Entity Framework: Code</strong> First” autorstwa Julie Lerman i Rowana Millera, wydaną przez O&#x27;Reilly. Dokument ten nie ma na celu przedstawienia wyczerpującego omówienia tematu, a jedynie opisuje podejście, które zastosowałem, aby zrozumieć ten plik ORM. Uważam, że podejście to może okazać się przydatne dla innych osób rozpoczynających pracę z EF5. Mój cel nie wykracza poza ten zakres.</p>
+<p><span id="refheading39717804107930" name="refheading39717804107930" class="odt-bookmark-anchor"></span></p>
+<h2 id="16-powiazane-artykuy-na-temat-developpezcom">1.6. <span style="color: #4f81bd">Powiązane artykuły na temat developpez.com</span></h2>
+<p>Jako punkt odniesienia posłuży cytowana powyżej książka. Istnieją również artykuły poświęcone Entity Framework na <em>developpez.com</em>. Oto kilka z nich:</p>
+<ul>
+<li>„<a href="http://reward.developpez.com/tutoriels/dotnet/entity-framework/approche-code-first/"><u><span style="color: #0563c1">Entity Framework – podejście Code</span></u></a> First”, czerwiec 2012 r. – autor: <a href="http://www.developpez.net/forums/u44091/reward/"><u><span style="color: #0563c1">Reward</span></u></a>. Artykuł ten i niniejszy dokument częściowo się pokrywają. Jednak w niektórych kwestiach, zwłaszcza dotyczących mapowania dziedziczenia klas &lt;--&gt; tabel, autor idzie o krok dalej;</li>
+<li>„<a href="http://pmusso.developpez.com/tutoriels/dotnet/entity-framework/introduction/"><u><span style="color: #0563c1">Wprowadzenie do Entity</span></u></a> Framework”, grudzień 2008 r., autor: <a href="http://pmusso.developpez.com/"><u><span style="color: #0563c1">Paul Musso</span></u></a>;</li>
+<li>„<a href="http://dotnet.developpez.com/mvc/mvc-entity-framework/"><u><span style="color: #0563c1">Tworzenie modelu klas za pomocą Entity</span></u></a> Framework”, kwiecień 2009 r. – autor: <a href="http://dotnet.developpez.com/mvc/mvc-entity-framework/"><u><span style="color: #0563c1">Jérôme Lambert</span></u></a>;</li>
+<li><a href="http://immobilis.developpez.com/tutoriels/dotnet/test-performance-acces-donnees-linq-vs-sql-vs-entity-framework/"><u><span style="color: #0563c1">„Pomiar wydajności Linq to SQL w porównaniu z Sql i Entity</span></u></a> Framework”, czerwiec 2011 r., autor: <a href="http://www.developpez.net/forums/u33118/immobilis/"><u><span style="color: #0563c1">Immobilis</span></u></a>;</li>
+<li>„<a href="http://blog.developpez.com/lilroma/p11097/net/entity_framework_code_first_activer_la_m"><u><span style="color: #0563c1">Entity Framework Code First: włączanie automatycznej</span></u></a> migracji”, czerwiec 2012 r., autor: <a href="http://blog.developpez.com/lilroma/pauthor/HinaultRomaric"><u><span style="color: #0563c1">Hinault Romaric</span></u></a>;</li>
+<li>„<a href="http://rdonfack.developpez.com/tutoriels/dotnet/webmatrix-application-crud-entity-framework/"><u><span style="color: #0563c1">Tworzenie aplikacji CRUD przy użyciu WebMatrix, Razor i Entity</span></u></a> Framework”, maj 2012 r., autor: <a href="http://blog.developpez.com/lilroma/pauthor/HinaultRomaric"><u><span style="color: #0563c1">Hinault Romaric</span></u></a>;</li>
+<li>„<a href="http://rdonfack.developpez.com/tutoriels/dotnet/entity-framework-decouverte-code-first-migrations/codefirstmigrations.pdf"><u><span style="color: #0563c1">Entity Framework: odkrywanie migracji Code First</span></u></a>”, czerwiec 2012 r., autor: <a href="http://blog.developpez.com/lilroma/pauthor/HinaultRomaric"><u><span style="color: #0563c1">Hinault Romaric</span></u></a>;</li>
+</ul>
+<p>Jak wspomniano powyżej, niniejszy dokument nie jest wyczerpujący. Warto zapoznać się z powyższymi artykułami, aby uzupełnić pewne braki. Moje poszukiwania mogły być niekompletne. Proszę o wyrozumiałość autorów, o których mogłem zapomnieć.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Udostępnianie na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
